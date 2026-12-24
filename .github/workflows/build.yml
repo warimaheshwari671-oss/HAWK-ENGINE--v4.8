@@ -1,0 +1,23 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  engine:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure with CMake
+        run: cmake -S . -B build -A x64
+
+      - name: Build HawkEngine.exe
+        run: cmake --build build --config Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HawkEngine-x64
+          path: build/Release/HawkEngine.exe
+          if-no-files-found: error
